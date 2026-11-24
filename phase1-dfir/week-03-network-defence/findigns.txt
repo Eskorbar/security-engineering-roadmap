@@ -96,21 +96,11 @@ Date:November 22, 2026
    LNK (Shortcut) Files & Jump Lists: Proves a user opened specific local, network, or external USB files—even if the original file was later deleted.
    USBSTOR Registry Key (SYSTEM\CurrentControlSet\Enum\USBSTOR): Proves specific external USB storage devices (vendor, product, serial number) were connected to the machine.
 
-
-========================================================================
-Guided investigation: 026-11-10 - TRAFFIC ANALYSIS EXERCISE: THE LUCKY TURKEY
-Date: November 24, 2026
-========================================================================
-BACKGROUND
-   Working as an analyst at a security operations center (SOC) for a Thanksgiving-themed gambling company, you see alerts for NetSupport RAT on 93.152.209[.]36:443.  Against all odds, you weren't betting on seeing these alerts.
-   But here we are!
-   You retrieve a packet capture (pcap) of traffic from the associated Windows host to review the activity and verify the alerts.
-
-    
+ 
 --------------------------------------------------
 
-2. CYBERDEFENDERS LAB INVESTIGATION (PCAP ANALYSIS)
-- Lab Name: <INSERT_LAB_NAME>
+2. malware-traffic-analysis[.]net LAB INVESTIGATION (PCAP ANALYSIS)
+- Lab Name: 2026-11-10 - TRAFFIC ANALYSIS EXERCISE: THE LUCKY TURKEY
 - Tools Used: Wireshark
 
 - Investigation Method & Artefacts (without sharing raw lab answers):
