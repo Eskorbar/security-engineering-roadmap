@@ -96,3 +96,23 @@ sudo fail2ban-client set sshd unbanip 127.0.0.1
 # 17. Clean up the temporary test user and wordlists
 sudo deluser --remove-home testuser
 rm -f /tmp/test-passwords.txt /tmp/wrong_pass.txt
+
+
+# ========================================================================
+# DAY 19 - Self-Assessment + Guided Investigation
+# Date: November 24, 2026
+# ========================================================================
+# 1. Top 10 attacking IPs from auth.log (grep pipeline)
+grep "Failed password" /var/log/auth.log | grep -oE '[0-9]{1,3}(\.[0-9]{1,3}){3}' | sort | uniq -c | sort -rn | head -n 10
+
+# 2. Wireshark display filters used in CyberDefenders PCAP investigation:
+# - Locate initial NetSupport RAT C2 traffic (timestamp, victim IP, victim MAC):
+#   frame contains "NetSupport"
+# - Identify infected Windows client host name via DHCP Option 12 and NetBIOS:
+#   dhcp
+#   nbns
+# - Identify infected Windows client user account via Kerberos (excluding machine accounts ending in $):
+#   kerberos.cname_string == 1 and !(kerberos.CNameString contains "$")
+# - Port scan & DNS detection filters:
+#   tcp.flags.syn == 1 and tcp.flags.ack == 0
+#   dns

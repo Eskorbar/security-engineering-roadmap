@@ -1,0 +1,38 @@
+========================================================================
+DAY 20 - Memory forensic analysis (Volatility Setup + pslist and pstree)
+Date: November 24, 2026
+========================================================================
+
+1. KEY CONCEPTS TO REMEMBER
+- RAM holds live processes, network connections, and secrets that disappear on reboot, so responders capture memory first.
+- PID = Process ID (the process's own ID); PPID = Parent Process ID (the ID of the process that started it).
+- Healthy baseline rule: svchost.exe must always have services.exe as its parent.
+- pslist shows a flat table of active processes and timestamps; pstree indents child processes under their parents to expose abnormal parent-child chains and full command-line paths.
+
+2. MEMORY IMAGE ANALYSIS
+- Image analyzed: MemoryDump_Lab1.raw (MemLabs Lab 1 - Windows 7 x64)
+- Total processes observed: 48
+
+- Core Windows Baseline Check:
+  - All 12 svchost.exe processes have PPID 484 (services.exe), and only one lsass.exe (PID 492, PPID 424) exists.
+  - Two user desktop sessions are active: Session 1 (explorer.exe PID 604) and Session 2 (explorer.exe PID 2504).
+
+- Suspicious / Investigation-Worthy Processes:
+  (1) cmd.exe | PID: 1984 | PPID: 604 (explorer.exe, Session 1) | CreateTime: 2019-12-11 14:34:54 UTC
+     - Path/Cmd: "C:\Windows\system32\cmd.exe"
+     - Why it is suspicious: Interactive command shell opened right before the incident timeline (with conhost.exe PID 2692), indicating command-line execution or staging.
+  (2) mspaint.exe | PID: 2424 | PPID: 604 (explorer.exe, Session 1) | CreateTime: 2019-12-11 14:35:14 UTC
+     - Path/Cmd: "C:\Windows\system32\mspaint.exe"
+     - Why it is suspicious: GUI image editor actively running in RAM 20 seconds after cmd.exe; open graphics editors can retain unsaved screen buffer data in memory.
+  (3) WinRAR.exe | PID: 1512 | PPID: 2504 (explorer.exe, Session 2) | CreateTime: 2019-12-11 14:37:23 UTC
+     - Path/Cmd: "C:\Program Files\WinRAR\WinRAR.exe" "C:\Users\Alissa Simpson\Documents\Important.rar"
+     - Why it is suspicious: Launched in a second user session shortly before capture to open Important.rar under Alissa Simpson's Documents folder, indicating sensitive file access/staging.
+  (4) DumpIt.exe | PID: 796 | PPID: 604 (explorer.exe, Session 1) | CreateTime: 2019-12-11 14:37:54 UTC
+     - Path/Cmd: "C:\Users\SmartNet\Downloads\DumpIt\DumpIt.exe"
+     - Why it is notable: Memory acquisition tool run from user SmartNet's Downloads directory (with conhost.exe PID 2260) to capture this RAM dump, marking the end of the timeline.
+
+3. SELF-CHECK
+- Why is an orphaned svchost.exe suspicious?
+  Legitimate svchost.exe processes host Windows services and are always started by services.exe at boot. An orphaned svchost.exe (missing parent or spawned by cmd.exe/explorer.exe) indicates malware masquerading as a core Windows service or running from a rogue parent process.
+- Difference between PID and PPID:
+  PID is the unique numerical ID assigned to a running process itself, whereas PPID is the ID of the parent process that created and launched it.

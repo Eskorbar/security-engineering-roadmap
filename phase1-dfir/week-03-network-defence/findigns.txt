@@ -45,7 +45,7 @@ Date:November 02, 2026
   `- Actions
      |- Currently banned: 1
      |- Total banned:     1
-     `- Banned IP list:   127(dot)0(dot)0(dot)1
+     `- Banned IP list:   127[.]0[.]0[.]1
 
 4. THREE DEFENCES AGAINST SSH BRUTE FORCE
    - Fail2ban (or rate-limiting): Automatically parses authentication logs and dynamically adds firewall drop rules to ban offending IPs after a threshold of failed attempts.
@@ -53,7 +53,7 @@ Date:November 02, 2026
    - Firewall Allow-Listing / Non-Standard Port: Restricting port 22 via UFW/iptables to trusted admin IPs (and/or moving SSH off port 22) blocks automated internet-wide scanners from reaching sshd.
 
 5. SELF-CHECK
-   - Network IP vs 127.0.0.1: fail2ban ignores 127(dot)0(dot)0(dot)1/8 by default so local processes do not lock out the host machine.
+   - Network IP vs 127[.]0[.]0[.]1: fail2ban ignores 127(dot)0(dot)0(dot)1/8 by default so local processes do not lock out the host machine.
    - SSH keys vs fail2ban: fail2ban reacts only after failed attempts occur (and struggles against distributed botnets), whereas SSH keys prevent password brute-forcing entirely.
 
   
@@ -131,7 +131,7 @@ Date:November 22, 2026
 
 (1) Role: Tier III Service Desk / Junior SOC Analyst (Remote - Worldwide)
    - Source: Remotive / LinkedIn
-   - Listed Tools: [x] Wireshark, [x] Linux CLI, [x] Windows Event Logs, [ ] SIEM (Splunk/Sentinel), [ ] EDR, [ ] XDR, [ ] Terraform, [ ] Service Now, [ ] Azure/AWS, [ ] QRadar
+   - Listed Tools: [x] Wireshark, [x] Linux CLI, [x] Windows Event Logs, [ ] SIEM (Splunk/Sentinel), [ ] EDR, [ ] XDR, [ ] Terraform, [ ] ServiceNow, [ ] Azure/AWS, [ ] QRadar
 
 (2) Role: Junior SOC Analyst / Security Operations Analyst (Remote - EMEA / Worldwide)
    - Source: LinkedIn Jobs
