@@ -4,17 +4,18 @@
 
 
 ## About me
-- Background: First class graduate of Computer Engineering, University of Uyo and Co-founder @Kovo Labs
+- Background: First class graduate of Computer Engineering, University of Uyo
 - Goal: Security Architect + DFIR specialisation
 - Started: 12/09/2026
 
 ## Progress tracker
 | **Phase** | **Topic** | **Status** |
 |---|---|---|
-| Phase 1 - Week 1 | Linux CLI \& log analysis | Done |
+| Phase 1 - Week 1 | Linux CLI & log analysis | Done |
 | Phase 1 - Week 2 | Disk forensics | Done  |
-| Phase 1 - Week 3 | Memory forensics | In progress |
-| Phase 2 - Week 4 | Cloud IAM hardening | Not started |
+| Phase 1 - Week 3 | Network forensics | Done |
+| Phase 1 - Week 4 | Memory forensics | In progress |
+| Phase 2 - Week 5 | Cloud IAM hardening | Not started |
 
 
 ## What I'm building
