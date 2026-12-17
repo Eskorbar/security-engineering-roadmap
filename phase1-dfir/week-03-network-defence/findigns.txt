@@ -126,7 +126,7 @@ Date:November 22, 2026
 
 --------------------------------------------------
 
-3. SAVED SOC / JUNIOR ANALYST ROLES (JOB HUNT)
+3. SAVED SOC / JUNIOR ANALYST ROLES AND TOOLS MAPPING
 *(Note: Tick [x] for tools you have already used in this course)*
 
 (1) Role: Tier III Service Desk / Junior SOC Analyst (Remote - Worldwide)
@@ -139,6 +139,6 @@ Date:November 22, 2026
 
 (3) Role: Incident Response / DFIR Junior Analyst (Remote)
    - Source: LinkedIn Jobs
-   - Listed Tools: [x] Autopsy, [x] Wireshark, [x] Windows Event Logs, [ ] Volatility, [ ] YARA
+   - Listed Tools: [x] Autopsy, [x] Wireshark, [x] Windows Event Logs, [x] Volatility, [ ] YARA
 
 --------------------------------------------------
